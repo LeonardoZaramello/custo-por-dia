@@ -325,6 +325,14 @@ Com `wwwroot/index.html` presente, a API serve o SPA e faz fallback para `index.
 
 Opção 2 — frontend em host separado (Vercel, Netlify, Azure Static Web Apps) apontando `VITE_API_URL` para a API pública, com CORS configurado em `Cors:AllowedOrigins`.
 
+## Solução de problemas
+
+### `Cannot open log for source '.NET Runtime'` no Windows
+
+O `WebApplication.CreateBuilder` adiciona o provider de Event Log no Windows. Se o processo não tiver permissão para gravar na fonte `.NET Runtime`, o `app.Run()` lança `AggregateException`.
+
+A API já remove esse provider e mantém os logs em console/debug. Se a mensagem aparecer em outro projeto, remova o provider de EventLog ou registre a fonte com privilégios administrativos.
+
 ## Decisões técnicas
 
 - **Dapper em vez de EF Core:** o domínio tem poucas tabelas e operações simples. Dapper mantém o SQL explícito e evita a dependência de migrations/design-time neste primeiro momento. Se o projeto crescer, EF Core + Pomelo é o próximo passo natural.

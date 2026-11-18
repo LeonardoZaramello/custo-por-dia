@@ -6,12 +6,19 @@ using CustoPorDia.Api.Endpoints;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
 using MySqlConnector;
 
 JwtSecurityTokenHandler.DefaultMapInboundClaims = false;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
+
+// No Windows, o provider padrão de EventLog pode falhar ao gravar na fonte
+// ".NET Runtime" sem privilégios administrativos. Console e Debug bastam para o app.
+builder.Logging.ClearProviders();
+builder.Logging.AddConsole();
+builder.Logging.AddDebug();
 
 string? connectionString = builder.Configuration.GetConnectionString("MySql");
 if (string.IsNullOrWhiteSpace(connectionString))
