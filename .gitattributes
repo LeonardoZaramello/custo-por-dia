@@ -1,0 +1,6 @@
+# Normaliza textos para LF e trata imagens como binárias
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
