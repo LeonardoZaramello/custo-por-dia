@@ -77,7 +77,7 @@ No PowerShell, a redireção `<` não funciona; use:
 Get-Content .\database\schema.sql | mysql -u root -p
 ```
 
-O script cria o banco, as tabelas `users` e `simulations` e o usuário de desenvolvimento. A API também executa `CREATE TABLE IF NOT EXISTS` e tenta aplicar a migração de autenticação na inicialização, mas o banco precisa existir antes.
+O script cria o banco, as tabelas `users` e `simulations` e o usuário de desenvolvimento. O usuário `custo_app` tem apenas DML (`SELECT`, `INSERT`, `UPDATE`, `DELETE`); a API não executa DDL em runtime, apenas verifica se as tabelas existem. Por isso, execute o schema e as migrações como `root` antes de iniciar a API.
 
 Se o banco já foi criado pela versão anterior (sem login), rode uma vez:
 
@@ -119,10 +119,12 @@ $key = [Convert]::ToBase64String($bytes)
 (Get-Content backend/CustoPorDia.Api/appsettings.Development.json -Raw).Replace('TROQUE-POR-UMA-CHAVE-ALEATORIA-COM-PELO-MENOS-32-BYTES', $key) | Set-Content backend/CustoPorDia.Api/appsettings.Development.json -Encoding utf8
 ```
 
+O exemplo local usa `SslMode=None` porque o MySQL de desenvolvimento pode estar sem TLS configurado. Em produção, use `SslMode=Required` ou `VerifyFull`.
+
 Em produção, use variáveis de ambiente:
 
 ```bash
-ConnectionStrings__MySql="Server=...;Port=3306;Database=custo_por_dia;User ID=...;Password=...;GuidFormat=Char36;"
+ConnectionStrings__MySql="Server=...;Port=3306;Database=custo_por_dia;User ID=...;Password=...;SslMode=Required;GuidFormat=Char36;"
 Jwt__Key="uma-chave-aleatoria-com-pelo-menos-32-bytes"
 ```
 
