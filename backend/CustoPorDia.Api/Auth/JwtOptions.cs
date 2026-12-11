@@ -10,5 +10,5 @@ public sealed class JwtOptions
 
     public string Key { get; set; } = string.Empty;
 
-    public int ExpirationMinutes { get; set; } = 120;
+    public int ExpirationMinutes { get; set; } = 15;
 }
