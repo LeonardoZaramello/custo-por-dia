@@ -2,7 +2,7 @@
 
 Migração do app estático `../custo-por-dia/index.html` para uma aplicação full-stack:
 
-- **Backend:** ASP.NET Core (.NET 10) com Minimal API, cálculo no servidor, Dapper e autenticação JWT.
+- **Backend:** ASP.NET Core (.NET 11) com Minimal API, cálculo no servidor, Dapper e autenticação JWT.
 - **Banco:** MySQL 8, com usuários e histórico de simulações isolado por usuário.
 - **Frontend:** React 19 + TypeScript + Vite, mantendo o visual e a experiência do app original.
 
@@ -37,13 +37,13 @@ custo-por-dia-fullstack/
 ├─ ROADMAP.md                   # etapas de evolução
 ├─ CONTRIBUTING.md              # fluxo de branches e PRs
 ├─ docker-compose.yml           # apenas o MySQL para desenvolvimento
-├─ global.json                  # SDK .NET 10 + Microsoft.Testing.Platform
+├─ global.json                  # SDK .NET 11 + Microsoft.Testing.Platform
 └─ README.md
 ```
 
 ## Pré-requisitos
 
-- [.NET SDK 10](https://dotnet.microsoft.com/download) (`dotnet --version`)
+- [.NET SDK 11](https://dotnet.microsoft.com/download) (`dotnet --version`)
 - [Node.js 20.19+ ou 22/24](https://nodejs.org/) (`node --version`)
 - [pnpm](https://pnpm.io/) (recomendado, há `pnpm-lock.yaml`) ou npm
 - MySQL 8.0+ **ou** Docker para subir o banco

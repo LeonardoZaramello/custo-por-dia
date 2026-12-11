@@ -27,6 +27,9 @@ TestResults/
 *.trx
 publish/
 
+# Build temporário local
+.build-temp/
+
 # Sistema
 .DS_Store
 Thumbs.db
